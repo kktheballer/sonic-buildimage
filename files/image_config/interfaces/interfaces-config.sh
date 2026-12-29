@@ -153,3 +153,6 @@ for ((i=1; i<=MAX_RETRIES; i++)); do
         sleep "${RETRY_DELAY}"
     fi
 done
+
+# The mgmt VRF may have been added, removed or re-created; update the sshd listeners
+/usr/local/bin/sshd-mgmt-vrf-listeners.sh refresh || true
